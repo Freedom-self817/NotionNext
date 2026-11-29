@@ -18,16 +18,16 @@ const CONFIG = {
   // 英雄区块导航
   STARTER_HERO_ENABLE: true, // 开启英雄区
   STARTER_HERO_TITLE_1: 'OmniVision - Ready-to -run AI Detection Systems', // 英雄区文字
-  STARTER_HERO_TITLE_2: '', // 英雄区文字
+  STARTER_HERO_TITLE_2: 'Professional AI vision software for Windows. No setup required.', // 英雄区文字
   // 英雄区两个按钮，如果TEXT留空则隐藏按钮
   STARTER_HERO_BUTTON_1_TEXT: 'Buy Now', // 英雄区按钮
   STARTER_HERO_BUTTON_1_URL: '', // 英雄区按钮
   STARTER_HERO_BUTTON_2_TEXT: 'Watch Demo', // 英雄区按钮
   STARTER_HERO_BUTTON_2_URL: '', // 英雄区按钮
-  STARTER_HERO_BUTTON_2_ICON: '/images/starter/github.svg', // 英雄区按钮2的图标，不需要则留空
+  STARTER_HERO_BUTTON_2_ICON: '', // 英雄区按钮2的图标，不需要则留空
 
   // 英雄区配图，如需隐藏，改为空值即可 ''
-  STARTER_HERO_PREVIEW_IMAGE: '/images/starter/hero/hero-image.webp', // 产品预览图 ，默认读取public目录下图片
+  STARTER_HERO_PREVIEW_IMAGE: '', // 产品预览图 ，默认读取public目录下图片
   STARTER_HERO_BANNER_IMAGE: '', // hero区下方的全宽图
 
   // 顶部右侧导航暗流
