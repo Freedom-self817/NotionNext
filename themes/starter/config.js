@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/config'
  * 另一个落地页主题
  */
 const CONFIG = {
-  STARTER_COLOR_PRIMARY: '#0b132b',
+  STARTER_COLOR_PRIMARY: '#2d8cff',
   STARTER_COLOR_PRIMARY_HOVER: '#1b44c8',
   STARTER_COLOR_DARK: '#111928',
   STARTER_COLOR_TEXT_MUTED: '#637381',
