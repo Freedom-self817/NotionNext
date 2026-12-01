@@ -308,22 +308,33 @@ const Style = () => {
     background-color: rgb(243 244 246) !important;
     color: var(--starter-color-text-muted) !important;
   }
-  /* 纯净明亮的天空蓝紫渐变 */
-  #theme-starter .hero {
-    background: linear-gradient(180deg, #4facfe 0%, #00f2fe 50%, #e0f7fa 100%) !important;
-    background-image: linear-gradient(180deg, #4facfe 0%, #00f2fe 50%, #e0f7fa 100%) !important;
-    padding-bottom: 40px !important;
-  }
-
-  /* 针对 #home 强制覆盖背景为明亮天空渐变 */
+  /* 强制拉长头部，给星空留出足够空间 */
   #home {
-    background: linear-gradient(135deg, #4facfe 0%, #a18cd1 60%, #ffffff 100%) !important;
-    background-image: linear-gradient(135deg, #4facfe 0%, #a18cd1 60%, #ffffff 100%) !important;
+    padding-top: 160px !important;
+    padding-bottom: 160px !important;
+    min-height: 65vh !important;
+
+    /* 核心：中心白色光晕 + 紫色夜空背景 */
+    background: 
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 20%, transparent 50%),
+      linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%) !important;
+      
+    background-size: cover !important;
+    background-position: center !important;
   }
 
-  /* 确保字体颜色在亮色背景上能看清 */
+  /* 文字依然保持纯白，在紫色背景上非常清晰 */
   #home h1, #home h2, #home p {
-    color: #1a202c !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); 
+  }
+
+  /* 按钮稍微加点发光，融入科技感 */
+  #home .starterHeroPrimaryBtn {
+    background-color: #ffffff !important;
+    color: #302b63 !important; /* 按钮文字用深紫色呼应背景 */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4) !important;
+    border: none !important;
   }
   `}</style>
 }
