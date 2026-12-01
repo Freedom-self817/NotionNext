@@ -308,13 +308,18 @@ const Style = () => {
     background-color: rgb(243 244 246) !important;
     color: var(--starter-color-text-muted) !important;
   }
-    /* 头部 Hero 区域渐变背景 */
-  .hero {
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #ffffff 100%) !important;
-    background-size: cover !important;
+  /* 纯净明亮的天空蓝紫渐变 */
+  #theme-starter .hero {
+    background: linear-gradient(180deg, #4facfe 0%, #00f2fe 50%, #e0f7fa 100%) !important;
+    background-image: linear-gradient(180deg, #4facfe 0%, #00f2fe 50%, #e0f7fa 100%) !important;
+    padding-bottom: 40px !important;
   }
-  .hero h1, .hero h2, .hero p {
-    color: #ffffff !important;
+
+  /* 确保文字是深色，在浅色背景上才看得清 */
+  #theme-starter .hero h1, 
+  #theme-starter .hero h2, 
+  #theme-starter .hero p {
+    color: #1a202c !important; /* 深灰色，比纯黑柔和 */
   }
   `}</style>
 }
