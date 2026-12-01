@@ -308,6 +308,14 @@ const Style = () => {
     background-color: rgb(243 244 246) !important;
     color: var(--starter-color-text-muted) !important;
   }
+    /* 头部 Hero 区域渐变背景 */
+  .hero {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #ffffff 100%) !important;
+    background-size: cover !important;
+  }
+  .hero h1, .hero h2, .hero p {
+    color: #ffffff !important;
+  }
   `}</style>
 }
 
