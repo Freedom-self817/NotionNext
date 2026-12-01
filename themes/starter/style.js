@@ -315,11 +315,15 @@ const Style = () => {
     padding-bottom: 40px !important;
   }
 
-  /* 确保文字是深色，在浅色背景上才看得清 */
-  #theme-starter .hero h1, 
-  #theme-starter .hero h2, 
-  #theme-starter .hero p {
-    color: #1a202c !important; /* 深灰色，比纯黑柔和 */
+  /* 针对 #home 强制覆盖背景为明亮天空渐变 */
+  #home {
+    background: linear-gradient(135deg, #4facfe 0%, #a18cd1 60%, #ffffff 100%) !important;
+    background-image: linear-gradient(135deg, #4facfe 0%, #a18cd1 60%, #ffffff 100%) !important;
+  }
+
+  /* 确保字体颜色在亮色背景上能看清 */
+  #home h1, #home h2, #home p {
+    color: #1a202c !important;
   }
   `}</style>
 }
