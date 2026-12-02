@@ -317,7 +317,7 @@ const Style = () => {
     /* 核心：保留原来的白光 + 参考图的星空放射渐变 */
     background: 
       /* 第一层：你原本保留的白色光晕（稍微压低了透明度，防止死白） */
-      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 20%, transparent 50%),
+      radial-gradient(circle 250px at 50% 46%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%),
       /* 第二层：参考图的星空底色（中心浅紫蓝 -> 深紫 -> 边缘黑） */
       radial-gradient(
       circle at 50% 45%, 
