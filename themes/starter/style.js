@@ -317,14 +317,17 @@ const Style = () => {
     /* 核心：保留原来的白光 + 参考图的星空放射渐变 */
     background: 
       /* 第一层：你原本保留的白色光晕（稍微压低了透明度，防止死白） */
-      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.1) 25%, transparent 55%),
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 20%, transparent 50%),
       /* 第二层：参考图的星空底色（中心浅紫蓝 -> 深紫 -> 边缘黑） */
-      radial-gradient(circle at 50% 50%, 
-        #2e1d54 0%,     /* 贴近光晕的浅紫蓝 */
-        #160a30 40%,    /* 中层深邃的紫罗兰 */
-        #080312 75%,    /* 外围星空的暗紫色 */
-        #020104 100%    /* 彻底隐入纯黑 */
-      ) !important;
+      radial-gradient(
+      circle at 50% 45%, 
+      #6b5b9a 0%,     /* 0%：核心最亮的星云紫 */
+      #514285 18%,    /* 18%：向外的亮紫色 */
+      #362863 38%,    /* 38%：深邃的紫罗兰 */
+      #1e1442 60%,    /* 60%：暗紫色夜空 */
+      #0d081c 82%,    /* 82%：极夜的深黑紫 */
+      #04020a 100%    /* 100%：边缘纯黑 */
+    ) !important;
       
     background-size: cover !important;
     background-position: center !important;
