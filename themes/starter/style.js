@@ -308,39 +308,38 @@ const Style = () => {
     background-color: rgb(243 244 246) !important;
     color: var(--starter-color-text-muted) !important;
   }
-  /* 强制拉长头部，给太空光晕留足空间 */
+  /* 强制拉长头部，给星空和光束留出空间 */
   #home {
     padding-top: 160px !important;
     padding-bottom: 180px !important;
     min-height: 75vh !important;
 
-    /* 核心：太空中心光束放射渐变 */
+    /* 核心：太空聚光灯渐变（完美过渡，不刺眼） */
     background: radial-gradient(
-      circle at 50% 40%, 
-      #ffffff 0%,        /* 中心：极亮白光 */
-      #dcd0ff 8%,        /* 内圈：淡淡的紫白光 */
-      #7a5af8 20%,       /* 中圈：绚丽的紫光 */
-      #2b3a9e 40%,       /* 外圈：深蓝光 */
-      #0e1526 70%,       /* 边缘：深邃的墨蓝 */
-      #020205 100%       /* 最外围：极夜纯黑 */
+      circle at 50% 35%, 
+      rgba(255, 255, 255, 0.95) 0%,      /* 中心：柔和白光，照亮文字 */
+      rgba(167, 139, 250, 0.5) 12%,      /* 内圈：淡紫色光晕 */
+      rgba(76, 29, 149, 0.6) 35%,        /* 中圈：深空紫罗兰 */
+      rgba(15, 10, 28, 0.9) 65%,         /* 外圈：极暗的深紫夜空 */
+      #05020a 100%                       /* 边缘：纯黑，完美融入背景 */
     ) !important;
     
     background-size: cover !important;
     background-position: center !important;
   }
 
-  /* 确保文字纯白，在光束中清晰可见 */
+  /* 确保文字纯白，且不被光晕吃掉 */
   #home h1, #home h2, #home p {
     color: #ffffff !important;
-    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.6); 
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); 
   }
 
-  /* 按钮做成纯白底、深字，像太空舱的按钮 */
+  /* 按钮做成纯白底，提高对比度 */
   #home .starterHeroPrimaryBtn {
     background-color: #ffffff !important;
-    color: #020205 !important;
+    color: #05020a !important;
     border: none !important;
-    box-shadow: 0 0 25px rgba(122, 90, 248, 0.6) !important; /* 按钮发一点紫光 */
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.3) !important;
   }
   `}</style>
 }
