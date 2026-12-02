@@ -314,32 +314,23 @@ const Style = () => {
     padding-bottom: 180px !important;
     min-height: 75vh !important;
 
-    /* 核心：太空聚光灯渐变（完美过渡，不刺眼） */
+  #home {
+    padding-top: 160px !important;
+    padding-bottom: 180px !important;
+    min-height: 75vh !important;
+
+    /* 核心：中心白光 + 紫罗兰光晕 + 极夜深紫 */
     background: radial-gradient(
       circle at 50% 35%, 
-      rgba(255, 255, 255, 0.95) 0%,      /* 中心：柔和白光，照亮文字 */
-      rgba(167, 139, 250, 0.5) 12%,      /* 内圈：淡紫色光晕 */
-      rgba(76, 29, 149, 0.6) 35%,        /* 中圈：深空紫罗兰 */
-      rgba(15, 10, 28, 0.9) 65%,         /* 外圈：极暗的深紫夜空 */
-      #05020a 100%                       /* 边缘：纯黑，完美融入背景 */
+      rgba(255, 255, 255, 0.95) 0%,      /* 中心：保留高亮白光 */
+      rgba(216, 180, 254, 0.6) 15%,      /* 内圈：明艳的淡紫色 */
+      rgba(147, 51, 234, 0.5) 35%,       /* 中圈：纯正的紫罗兰 */
+      rgba(59, 7, 100, 0.8) 65%,         /* 外圈：深沉的暗紫 */
+      #0f0218 100%                       /* 边缘：深空夜紫（彻底告别蓝色） */
     ) !important;
     
     background-size: cover !important;
     background-position: center !important;
-  }
-
-  /* 确保文字纯白，且不被光晕吃掉 */
-  #home h1, #home h2, #home p {
-    color: #ffffff !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); 
-  }
-
-  /* 按钮做成纯白底，提高对比度 */
-  #home .starterHeroPrimaryBtn {
-    background-color: #ffffff !important;
-    color: #05020a !important;
-    border: none !important;
-    box-shadow: 0 0 20px rgba(167, 139, 250, 0.3) !important;
   }
   `}</style>
 }
