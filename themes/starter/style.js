@@ -308,33 +308,37 @@ const Style = () => {
     background-color: rgb(243 244 246) !important;
     color: var(--starter-color-text-muted) !important;
   }
-  /* 强制拉长头部，给星空留出足够空间 */
+  /* 强制拉长头部，给星空和光晕留出足够空间 */
   #home {
     padding-top: 160px !important;
     padding-bottom: 160px !important;
     min-height: 65vh !important;
 
-    /* 核心：中心白色光晕 + 紫色夜空背景 */
+    /* 核心：多层渐变叠加，实现蓝紫交织与中心打光 */
     background: 
-      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 20%, transparent 50%),
-      linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%) !important;
+      /* 第一层：中心的白色柔光（打光效果） */
+      radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.05) 35%, transparent 60%),
+      /* 第二层：底部的星云紫光 */
+      radial-gradient(circle at 50% 100%, rgba(90, 50, 180, 0.4) 0%, transparent 70%),
+      /* 第三层：深空蓝底色渐变 */
+      linear-gradient(180deg, #050814 0%, #0B132B 40%, #111E45 100%) !important;
       
     background-size: cover !important;
     background-position: center !important;
   }
 
-  /* 文字依然保持纯白，在紫色背景上非常清晰 */
+  /* 确保文字纯白，在深色背景上清晰且带有微光感 */
   #home h1, #home h2, #home p {
     color: #ffffff !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); 
+    text-shadow: 0 2px 15px rgba(255, 255, 255, 0.15); 
   }
 
-  /* 按钮稍微加点发光，融入科技感 */
+  /* 按钮做成纯白底、深蓝字，作为视觉焦点 */
   #home .starterHeroPrimaryBtn {
     background-color: #ffffff !important;
-    color: #302b63 !important; /* 按钮文字用深紫色呼应背景 */
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4) !important;
+    color: #050814 !important;
     border: none !important;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2) !important;
   }
   `}</style>
 }
