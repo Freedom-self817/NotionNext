@@ -308,37 +308,39 @@ const Style = () => {
     background-color: rgb(243 244 246) !important;
     color: var(--starter-color-text-muted) !important;
   }
-  /* 强制拉长头部，给星空和光晕留出足够空间 */
+  /* 强制拉长头部，给太空光晕留足空间 */
   #home {
     padding-top: 160px !important;
-    padding-bottom: 160px !important;
-    min-height: 65vh !important;
+    padding-bottom: 180px !important;
+    min-height: 75vh !important;
 
-    /* 核心：多层渐变叠加，实现蓝紫交织与中心打光 */
-    background: 
-      /* 第一层：中心的白色柔光（打光效果） */
-      radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.05) 35%, transparent 60%),
-      /* 第二层：底部的星云紫光 */
-      radial-gradient(circle at 50% 100%, rgba(90, 50, 180, 0.4) 0%, transparent 70%),
-      /* 第三层：深空蓝底色渐变 */
-      linear-gradient(180deg, #050814 0%, #0B132B 40%, #111E45 100%) !important;
-      
+    /* 核心：太空中心光束放射渐变 */
+    background: radial-gradient(
+      circle at 50% 40%, 
+      #ffffff 0%,        /* 中心：极亮白光 */
+      #dcd0ff 8%,        /* 内圈：淡淡的紫白光 */
+      #7a5af8 20%,       /* 中圈：绚丽的紫光 */
+      #2b3a9e 40%,       /* 外圈：深蓝光 */
+      #0e1526 70%,       /* 边缘：深邃的墨蓝 */
+      #020205 100%       /* 最外围：极夜纯黑 */
+    ) !important;
+    
     background-size: cover !important;
     background-position: center !important;
   }
 
-  /* 确保文字纯白，在深色背景上清晰且带有微光感 */
+  /* 确保文字纯白，在光束中清晰可见 */
   #home h1, #home h2, #home p {
     color: #ffffff !important;
-    text-shadow: 0 2px 15px rgba(255, 255, 255, 0.15); 
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.6); 
   }
 
-  /* 按钮做成纯白底、深蓝字，作为视觉焦点 */
+  /* 按钮做成纯白底、深字，像太空舱的按钮 */
   #home .starterHeroPrimaryBtn {
     background-color: #ffffff !important;
-    color: #050814 !important;
+    color: #020205 !important;
     border: none !important;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 0 25px rgba(122, 90, 248, 0.6) !important; /* 按钮发一点紫光 */
   }
   `}</style>
 }
