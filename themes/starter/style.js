@@ -308,29 +308,38 @@ const Style = () => {
     background-color: rgb(243 244 246) !important;
     color: var(--starter-color-text-muted) !important;
   }
-  /* 强制拉长头部，给星空和光束留出空间 */
+  /* 强制拉长头部，给星空留出足够空间 */
   #home {
     padding-top: 160px !important;
-    padding-bottom: 180px !important;
-    min-height: 75vh !important;
+    padding-bottom: 160px !important;
+    min-height: 65vh !important;
 
-  #home {
-    padding-top: 160px !important;
-    padding-bottom: 180px !important;
-    min-height: 75vh !important;
-
-    /* 核心：中心白光 + 紫罗兰光晕 + 极夜深紫 */
+    /* 核心：以光束为中心的径向渐变（白 -> 浅紫 -> 深紫 -> 纯黑） */
     background: radial-gradient(
-      circle at 50% 35%, 
-      rgba(255, 255, 255, 0.95) 0%,      /* 中心：保留高亮白光 */
-      rgba(216, 180, 254, 0.6) 15%,      /* 内圈：明艳的淡紫色 */
-      rgba(147, 51, 234, 0.5) 35%,       /* 中圈：纯正的紫罗兰 */
-      rgba(59, 7, 100, 0.8) 65%,         /* 外圈：深沉的暗紫 */
-      #0f0218 100%                       /* 边缘：深空夜紫（彻底告别蓝色） */
+      circle at 50% 50%, 
+      #ffffff 0%,               /* 光束最中心：纯白 */
+      #d8b4fe 15%,              /* 光晕过渡：明亮的浅紫 */
+      #7e22ce 35%,              /* 中层辐射：神秘的深紫 */
+      #3b0764 60%,              /* 外围夜空：极暗的紫黑 */
+      #000000 100%              /* 最边缘：纯黑，完美衔接上方导航栏 */
     ) !important;
-    
+      
     background-size: cover !important;
     background-position: center !important;
+  }
+
+  /* 文字依然保持纯白，在紫色背景上非常清晰 */
+  #home h1, #home h2, #home p {
+    color: #ffffff !important;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8); 
+  }
+
+  /* 按钮稍微加点发光，融入科技感 */
+  #home .starterHeroPrimaryBtn {
+    background-color: #ffffff !important;
+    color: #3b0764 !important; /* 按钮文字用深紫色呼应背景 */
+    box-shadow: 0 0 20px rgba(216, 180, 254, 0.5) !important;
+    border: none !important;
   }
   `}</style>
 }
