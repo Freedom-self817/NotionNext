@@ -308,38 +308,32 @@ const Style = () => {
     background-color: rgb(243 244 246) !important;
     color: var(--starter-color-text-muted) !important;
   }
-  /* 强制拉长头部，把渐变完美展示出来 */
+  /* 强制拉长头部，给星空留出足够空间 */
   #home {
     padding-top: 160px !important;
     padding-bottom: 160px !important;
     min-height: 65vh !important;
 
-    /* Zoom 同款：破晓光晕径向渐变 */
-    background: radial-gradient(
-      ellipse 400% 240% at 50% 100%, 
-      #ffffff 0%, 
-      #ffffff 10%, 
-      #ffffff 15%, 
-      #c7c5fd 16%, 
-      rgba(154, 103, 250, 0.6) 17%, 
-      rgba(154, 103, 250, 0.6) 21%, 
-      #264cab 28%, 
-      #264cab 35%, 
-      #00031d 45%, 
-      #00031d 100%
-    ) !important;
+    /* 核心：中心白色光晕 + 紫色夜空背景 */
+    background: 
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 20%, transparent 50%),
+      linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%) !important;
+      
+    background-size: cover !important;
+    background-position: center !important;
   }
 
-  /* 深色背景上，文字必须全白 */
+  /* 文字依然保持纯白，在紫色背景上非常清晰 */
   #home h1, #home h2, #home p {
     color: #ffffff !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); 
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); 
   }
 
-  /* 按钮做成纯白底、深蓝字，作为视觉焦点 */
+  /* 按钮稍微加点发光，融入科技感 */
   #home .starterHeroPrimaryBtn {
     background-color: #ffffff !important;
-    color: #00031d !important;
+    color: #302b63 !important; /* 按钮文字用深紫色呼应背景 */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4) !important;
     border: none !important;
   }
   `}</style>
