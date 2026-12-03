@@ -7,22 +7,13 @@ import NotionPage from '@/components/NotionPage'
 import { isBrowser } from '@/lib/utils'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
-import { About } from './components/About'
 import { BackToTopButton } from './components/BackToTopButton'
 import { Blog } from './components/Blog'
-import { Brand } from './components/Brand'
 import { Contact } from './components/Contact'
-import { FAQ } from './components/FAQ'
-import { Features } from './components/Features'
-import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { Pricing } from './components/Pricing'
-import { Team } from './components/Team'
-import { Testimonials } from './components/Testimonials'
 import CONFIG, { starterConfig } from './config'
 import { Style } from './style'
-// import { MadeWithButton } from './components/MadeWithButton'
 import Comment from '@/components/Comment'
 import replaceSearchResult from '@/components/Mark'
 import ShareBar from '@/components/ShareBar'
@@ -34,7 +25,6 @@ import { SignIn, SignUp } from '@clerk/nextjs'
 import SmartLink from '@/components/SmartLink'
 import { ArticleLock } from './components/ArticleLock'
 import { Banner } from './components/Banner'
-import { CTA } from './components/CTA'
 import SearchInput from './components/SearchInput'
 import { SignInForm } from './components/SignInForm'
 import { SignUpForm } from './components/SignUpForm'
@@ -42,117 +32,77 @@ import { SVG404 } from './components/svg/SVG404'
 
 /**
  * 布局框架
- * Landing-2 主题用作产品落地页展示
- * 结合Stripe或者lemonsqueezy插件可以成为saas支付订阅
- * https://play-tailwind.tailgrids.com/
- * @param {*} props
- * @returns
  */
 const LayoutBase = props => {
-    const { children } = props
-    // 极简模式，会隐藏掉页头页脚等组件，便于嵌入网页等功能 
-    const { isLiteMode } = useGlobal()
-    const router = useRouter()
+  const { children } = props
+  const { isLiteMode } = useGlobal()
+  const router = useRouter()
 
-    // 加载wow动画
-    useEffect(() => {
-        loadWowJS()
-    }, [])
+  useEffect(() => {
+    loadWowJS()
+  }, [])
 
-    // 特殊简化布局，如果识别到路由中有 ?lite=true，则给网页添加一些自定义的css样式，例如背景改成黑色
-    useEffect(() => {
-        const isLiteMode = router.query.lite === 'true'
-        console.log(router.query.lite, isLiteMode)
-        if (isLiteMode) {
-            document.body.style.backgroundColor = 'black'
-            document.body.style.color = 'white'
-        }
-    }, [])
+  useEffect(() => {
+    const isLite = router.query.lite === 'true'
+    if (isLite) {
+      document.body.style.backgroundColor = 'black'
+      document.body.style.color = 'white'
+    }
+  }, [])
 
-    return (
-        <div
-            id='theme-starter'
-            className={`${starterConfig('FONT_STYLE')} min-h-screen flex flex-col dark:bg-[#212b36] scroll-smooth`}>
-            <Style />
+  return (
+    <div
+      id='theme-starter'
+      className={`${starterConfig('FONT_STYLE')} min-h-screen flex flex-col dark:bg-[#212b36] scroll-smooth`}>
+      <Style />
 
-            {/* 页头 */}
-            {isLiteMode ? <></> : <Header {...props} />}
+      {/* 页头 */}
+      {isLiteMode ? <></> : <Header {...props} />}
 
-            <div id='main-wrapper' className='grow'>
-                {children}
-            </div>
+      <div id='main-wrapper' className='grow'>
+        {children}
+      </div>
 
-            {/* 页脚 */}
-            
-            {isLiteMode ? <></> : <Footer {...props} />}
+      {/* 极简页脚 */}
+      {isLiteMode ? (
+        <></>
+      ) : (
+        <footer className='py-10 text-center text-sm text-gray-500 dark:text-gray-400'>
+          © {new Date().getFullYear()} OmniVision · All rights reserved ·{' '}
+          <a
+            href=' '
+            className='underline hover:text-primary'>
+            lyra0817@qq.com
+          </a >
+        </footer>
+      )}
 
-            {/* 悬浮按钮 */}
-            {isLiteMode ? <></> : <BackToTopButton />}
-
-            {/* <MadeWithButton/> */}
-        </div>
-    )
+      {/* 悬浮按钮 */}
+      {isLiteMode ? <></> : <BackToTopButton />}
+    </div>
+  )
 }
 
 /**
  * 首页布局
- * @param {*} props
- * @returns
  */
 const LayoutIndex = props => {
-  const count = starterConfig('STARTER_BLOG_COUNT', 3, CONFIG)
-  const { locale } = useGlobal()
-  const posts = props?.allNavPages ? props.allNavPages.slice(0, count) : []
   return (
     <>
       {/* 英雄区 */}
-      {starterConfig('STARTER_HERO_ENABLE', true, CONFIG) && <Hero {...props} />}
-      {/* 合作伙伴 */}
-      {starterConfig('STARTER_BRANDS_ENABLE', true, CONFIG) && <Brand />}
-      {/* 产品特性 */}
-      {starterConfig('STARTER_FEATURE_ENABLE', true, CONFIG) && <Features />}
-      {/* 关于 */}
-      {starterConfig('STARTER_ABOUT_ENABLE', true, CONFIG) && <About />}
-      {/* 价格 */}
-      {starterConfig('STARTER_PRICING_ENABLE', true, CONFIG) && <Pricing />}
-      {/* 评价展示 */}
-      {starterConfig('STARTER_TESTIMONIALS_ENABLE', true, CONFIG) && (
-        <Testimonials />
-      )}
-      {/* 常见问题 */}
-      {starterConfig('STARTER_FAQ_ENABLE', true, CONFIG) && <FAQ />}
-      {/* 团队介绍 */}
-      {starterConfig('STARTER_TEAM_ENABLE', true, CONFIG) && <Team />}
-      {/* 博文列表 */}
-      {starterConfig('STARTER_BLOG_ENABLE', true, CONFIG) && (
-        <>
-          <Blog posts={posts} />
-          <div className='container mx-auto flex justify-end mb-4'>
-            <SmartLink className='text-lg underline' href={'/archive'}>
-              <span>{locale.COMMON.MORE}</span>
-              <i className='ml-2 fas fa-arrow-right' />
-            </SmartLink>
-          </div>
-        </>
-      )}
-      {/* 联系方式 */}
-      {starterConfig('STARTER_CONTACT_ENABLE', true, CONFIG) && <Contact />}
-
-      {/* 行动呼吁 */}
-      {starterConfig('STARTER_CTA_ENABLE', true, CONFIG) && <CTA />}
+      <Hero {...props} />
+      {/* 留言 / 联系 */}
+      <Contact />
     </>
   )
 }
 
 /**
  * 文章详情页布局
- * @param {*} props
- * @returns
  */
 const LayoutSlug = props => {
   const { post, lock, validPassword } = props
 
-  // 如果 是 /article/[slug] 的文章路径则視情況进行重定向到另一个域名
   const router = useRouter()
   if (
     !post &&
@@ -195,8 +145,6 @@ const LayoutSlug = props => {
 
 /**
  * 仪表盘
- * @param {*} props
- * @returns
  */
 const LayoutDashboard = props => {
   const { post } = props
@@ -214,7 +162,6 @@ const LayoutDashboard = props => {
           </div>
         </div>
       </div>
-      {/* 仪表盘 */}
       <DashboardHeader />
       <DashboardBody />
     </>
@@ -223,8 +170,6 @@ const LayoutDashboard = props => {
 
 /**
  * 搜索
- * @param {*} props
- * @returns
  */
 const LayoutSearch = props => {
   const { keyword } = props
@@ -255,25 +200,19 @@ const LayoutSearch = props => {
 
 /**
  * 文章归档
- * @param {*} props
- * @returns
  */
 const LayoutArchive = props => (
   <>
-    {/* 博文列表 */}
     <Blog {...props} />
   </>
 )
 
 /**
  * 404页面
- * @param {*} props
- * @returns
  */
 const Layout404 = props => {
   return (
     <>
-      {/* <!-- ====== 404 Section Start --> */}
       <section className='bg-white py-20 dark:bg-dark-2 lg:py-[110px]'>
         <div className='container mx-auto'>
           <div className='flex flex-wrap items-center -mx-4'>
@@ -296,7 +235,7 @@ const Layout404 = props => {
                 </h3>
                 <p className='mb-8 text-base text-body-color dark:text-dark-6'>
                   {starterConfig('STARTER_404_TEXT')}
-                </p>
+                </p >
                 <SmartLink
                   href='/'
                   className='py-3 text-base font-medium text-white transition rounded-md bg-dark px-7 hover:bg-primary'>
@@ -307,7 +246,6 @@ const Layout404 = props => {
           </div>
         </div>
       </section>
-      {/* <!-- ====== 404 Section End --> */}
     </>
   )
 }
@@ -321,10 +259,8 @@ const LayoutPostList = props => {
 
   return (
     <>
-      {/* <!-- ====== Blog Section Start --> */}
       <section className='bg-white pb-10 pt-20 dark:bg-dark lg:pb-20 lg:pt-[120px]'>
         <div className='container mx-auto'>
-          {/* 区块标题文字 */}
           <div className='-mx-4 flex flex-wrap justify-center'>
             <div className='w-full px-4'>
               <div className='mx-auto mb-[60px] max-w-[485px] text-center'>
@@ -346,13 +282,12 @@ const LayoutPostList = props => {
                       dangerouslySetInnerHTML={{
                         __html: starterConfig('STARTER_BLOG_TEXT_2')
                       }}
-                      className='text-base text-body-color dark:text-dark-6'></p>
+                      className='text-base text-body-color dark:text-dark-6'></p >
                   </>
                 )}
               </div>
             </div>
           </div>
-          {/* 博客列表 此处优先展示3片文章 */}
           <div className='-mx-4 flex flex-wrap'>
             {posts?.map((item, index) => {
               return (
@@ -382,7 +317,7 @@ const LayoutPostList = props => {
                       </h3>
                       <p className='max-w-[370px] text-base text-body-color dark:text-dark-6'>
                         {item.summary}
-                      </p>
+                      </p >
                     </div>
                   </div>
                 </div>
@@ -391,14 +326,12 @@ const LayoutPostList = props => {
           </div>
         </div>
       </section>
-      {/* <!-- ====== Blog Section End --> */}
     </>
   )
 }
+
 /**
  * 分类列表
- * @param {*} props
- * @returns
  */
 const LayoutCategoryIndex = props => {
   const { categoryOptions } = props
@@ -437,8 +370,6 @@ const LayoutCategoryIndex = props => {
 
 /**
  * 标签列表
- * @param {*} props
- * @returns
  */
 const LayoutTagIndex = props => {
   const { tagOptions } = props
@@ -473,10 +404,9 @@ const LayoutTagIndex = props => {
     </section>
   )
 }
+
 /**
  * 登录页面
- * @param {*} props
- * @returns
  */
 const LayoutSignIn = props => {
   const enableClerk = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
@@ -489,14 +419,11 @@ const LayoutSignIn = props => {
     <>
       <div className='grow mt-20'>
         <Banner title={title} description={description} />
-        {/* clerk预置表单 */}
         {enableClerk && (
           <div className='flex justify-center py-6'>
             <SignIn />
           </div>
         )}
-
-        {/* 自定义登录表单 */}
         {!enableClerk && <SignInForm />}
       </div>
     </>
@@ -505,8 +432,6 @@ const LayoutSignIn = props => {
 
 /**
  * 注册页面
- * @param {*} props
- * @returns
  */
 const LayoutSignUp = props => {
   const enableClerk = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
@@ -520,15 +445,11 @@ const LayoutSignUp = props => {
     <>
       <div className='grow mt-20'>
         <Banner title={title} description={description} />
-
-        {/* clerk预置表单 */}
         {enableClerk && (
           <div className='flex justify-center py-6'>
             <SignUp />
           </div>
         )}
-
-        {/* 自定义登录表单 */}
         {!enableClerk && <SignUpForm />}
       </div>
     </>
