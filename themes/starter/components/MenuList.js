@@ -6,66 +6,47 @@ import { useEffect, useState } from 'react'
 import { MenuItem } from './MenuItem'
 
 /**
- * 响应式 折叠菜单
+ * 响应式 折叠菜单（靠右显示）
  */
 export const MenuList = props => {
   const { customNav, customMenu } = props
   const { locale } = useGlobal()
 
-  const [showMenu, setShowMenu] = useState(false) // 控制菜单展开/收起状态
+  const [showMenu, setShowMenu] = useState(false)
   const router = useRouter()
 
-  let links = [
-    {
-      icon: 'fas fa-archive',
-      name: locale.NAV.ARCHIVE,
-      href: '/archive',
-      show: starterConfig('HEO_MENU_ARCHIVE')
-    },
-    {
-      icon: 'fas fa-search',
-      name: locale.NAV.SEARCH,
-      href: '/search',
-      show: starterConfig('HEO_MENU_SEARCH')
-    },
-    {
-      icon: 'fas fa-folder',
-      name: locale.COMMON.CATEGORY,
-      href: '/category',
-      show: starterConfig('HEO_MENU_CATEGORY')
-    },
-    {
-      icon: 'fas fa-tag',
-      name: locale.COMMON.TAGS,
-      href: '/tag',
-      show: starterConfig('HEO_MENU_TAG')
-    }
+  // 兜底菜单
+  const fallback = [
+    { icon: 'fas fa-archive', name: locale.NAV.ARCHIVE, href: '/archive' },
+    { icon: 'fas fa-search', name: locale.NAV.SEARCH, href: '/search' }
   ]
 
-  if (customNav) {
-    links = customNav.concat(links)
-  }
-
-  // 如果 开启自定义菜单，则覆盖Page生成的菜单
-  if (starterConfig('CUSTOM_MENU', BLOG.CUSTOM_MENU)) {
+  // 优先级：自定义菜单 > Notion 页面菜单 > 兜底
+  let links = []
+  if (starterConfig('CUSTOM_MENU', BLOG.CUSTOM_MENU) && customMenu?.length) {
     links = customMenu
+  } else if (customNav?.length) {
+    links = customNav
+  } else {
+    links = fallback
   }
 
-  const toggleMenu = () => {
-    setShowMenu(!showMenu) // 切换菜单状态
-  }
+  // 过滤：空项 + 语言切换项（English / 中文 / Language）
+  links = links.filter(
+    l => l && l.name && !/^(english|中文|语言|language)$/i.test(String(l.name).trim())
+  )
+
+  const toggleMenu = () => setShowMenu(!showMenu)
 
   useEffect(() => {
     setShowMenu(false)
   }, [router])
 
-  if (!links || links.length === 0) {
-    return null
-  }
+  if (!links || links.length === 0) return null
 
   return (
-    <div>
-      {/* 移动端菜单切换按钮 */}
+    <div className='flex w-full items-center justify-end'>
+      {/* 移动端菜单按钮 */}
       <button
         id='navbarToggler'
         onClick={toggleMenu}
@@ -79,10 +60,10 @@ export const MenuList = props => {
 
       <nav
         id='navbarCollapse'
-        className={`absolute right-4 top-full w-full max-w-[250px] rounded-lg bg-white py-5 shadow-lg dark:bg-dark-2 lg:static lg:block lg:w-full lg:max-w-full lg:rounded-none lg:bg-transparent lg:px-4 lg:py-0 lg:shadow-none dark:lg:bg-transparent xl:px-6 ${
+        className={`absolute right-4 top-full w-full max-w-[250px] rounded-lg bg-white py-5 shadow-lg dark:bg-dark-2 lg:static lg:block lg:w-full lg:max-w-full lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:shadow-none dark:lg:bg-transparent ${
           showMenu ? '' : 'hidden'
         }`}>
-        <ul className='blcok lg:flex 2xl:ml-20'>
+        <ul className='flex flex-col items-start gap-2 lg:flex-row lg:items-center lg:justify-end lg:gap-8'>
           {links?.map((link, index) => (
             <MenuItem key={index} link={link} />
           ))}
