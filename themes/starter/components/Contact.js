@@ -1,100 +1,68 @@
 import { starterConfig } from '../config'
 import CONFIG from '../config'
 import { SVGEmail } from './svg/SVGEmail'
-import { SVGLocation } from './svg/SVGLocation'
 
 /* eslint-disable react/no-unescaped-entities */
 export const Contact = () => {
-  const url = starterConfig('STARTER_CONTACT_MSG_EXTERNAL_URL')
+  // 留言表单地址（为空时只显示邮箱卡片）
+  const formUrl = starterConfig('STARTER_CONTACT_MSG_EXTERNAL_URL', '', CONFIG)
+  const email = 'lyra0817@qq.com'
+
   return (
     <>
-      {/* <!-- ====== Contact Start ====== --> */}
-      <section id='contact' className='relative py-20 md:py-[120px]'>
-        <div className='absolute left-0 top-0 -z-[1] h-full w-full dark:bg-dark'></div>
-        <div className='absolute left-0 top-0 -z-[1] h-1/2 w-full bg-[#E9F9FF] dark:bg-dark-700 lg:h-[45%] xl:h-1/2'></div>
+      <section id='contact' className='relative bg-[#f7f8fb] py-20 dark:bg-dark md:py-[120px]'>
         <div className='container px-4'>
-          <div className='-mx-4 flex flex-wrap items-center'>
-            {/* 联系方式左侧文字 */}
-            <div className='w-full px-4 lg:w-7/12 xl:w-8/12'>
-              <div className='ud-contact-content-wrapper'>
-                <div className='ud-contact-title mb-12 lg:mb-[150px]'>
-                  <span className='mb-6 block text-base font-medium text-dark dark:text-white'>
-                    {starterConfig('STARTER_CONTACT_TITLE')}
-                  </span>
-                  <h2 className='max-w-[260px] text-[35px] font-semibold leading-[1.14] text-dark dark:text-white'>
-                    {starterConfig('STARTER_CONTACT_TEXT')}
-                  </h2>
+          {/* 标题 */}
+          <div className='mx-auto mb-14 max-w-2xl text-center'>
+            <h2 className='mb-4 text-3xl font-semibold text-dark dark:text-white sm:text-4xl'>
+              Get in touch
+            </h2>
+            <p className='text-base text-body-color dark:text-dark-6'>
+              Questions before buying? We usually reply within 24 hours.
+            </p >
+          </div>
+
+          <div className='-mx-4 flex flex-wrap items-start justify-center'>
+            {/* 邮箱卡片 */}
+            <div className='w-full px-4 md:w-6/12 lg:w-5/12'>
+              <div className='rounded-lg bg-white px-8 py-10 shadow-testimonial dark:bg-dark-2 dark:shadow-none'>
+                <div className='mb-6 text-[32px] text-primary'>
+                  <SVGEmail />
                 </div>
-                <div className='mb-12 flex flex-wrap justify-between lg:mb-0'>
-                  <div className='mb-8 flex w-[330px] max-w-full'>
-                    <div className='mr-6 text-[32px] text-primary'>
-                      <SVGLocation />
-                    </div>
-                    <div>
-                      <h5 className='mb-[18px] text-lg font-semibold text-dark dark:text-white'>
-                        {starterConfig(
-                          'STARTER_CONTACT_LOCATION_TITLE',
-                          null,
-                          CONFIG
-                        )}
-                      </h5>
-                      <p className='text-base text-body-color dark:text-dark-6'>
-                        {starterConfig(
-                          'STARTER_CONTACT_LOCATION_TEXT',
-                          null,
-                          CONFIG
-                        )}
-                      </p>
-                    </div>
-                  </div>
-                  <div className='mb-8 flex w-[330px] max-w-full'>
-                    <div className='mr-6 text-[32px] text-primary'>
-                      <SVGEmail />
-                    </div>
-                    <div>
-                      <h5 className='mb-[18px] text-lg font-semibold text-dark dark:text-white'>
-                        {starterConfig(
-                          'STARTER_CONTACT_EMAIL_TITLE',
-                          null,
-                          CONFIG
-                        )}
-                      </h5>
-                      <p className='text-base text-body-color dark:text-dark-6'>
-                        {starterConfig('STARTER_CONTACT_EMAIL_TEXT')}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <h5 className='mb-3 text-lg font-semibold text-dark dark:text-white'>
+                  Email us
+                </h5>
+                <p className='mb-6 text-base text-body-color dark:text-dark-6'>
+                  Send your machine code and payment screenshot, we will reply
+                  with your license file.
+                </p >
+                <a
+                  href= 'inline-block rounded-md bg-dark px-6 py-3 text-base font-medium text-white duration-300 hover:bg-primary dark:bg-white dark:text-dark'>
+                  {email}
+                </a >
               </div>
             </div>
 
-            {url && url !== '' && (
-              <>
-                {/* 联系方式右侧留言 */}
-                <div className='w-full px-4 lg:w-5/12 xl:w-4/12'>
-                  <div
-                    className='wow fadeInUp rounded-lg bg-white px-8 py-10 shadow-testimonial dark:bg-dark-2 dark:shadow-none sm:px-10 sm:py-12 md:p-[60px] lg:p-10 lg:px-10 lg:py-12 2xl:p-[60px]'
-                    data-wow-delay='.2s'>
-                    {/* 自定义的留言表单 、 需要对接接口 */}
-                    {/* <MessageForm/> */}
-                    {/* 嵌入外部表单 */}
-                    <iframe
-                      src={starterConfig(
-                        'STARTER_CONTACT_MSG_EXTERNAL_URL',
-                        null,
-                        CONFIG
-                      )}
-                      width='100%'
-                      height='500px'
-                      frameBorder='0'></iframe>
-                  </div>
+            {/* 留言表单（配置了地址才显示） */}
+            {formUrl && formUrl !== '' && (
+              <div className='mt-8 w-full px-4 md:mt-0 md:w-6/12 lg:w-5/12'>
+                <div className='rounded-lg bg-white px-8 py-10 shadow-testimonial dark:bg-dark-2 dark:shadow-none'>
+                  <h5 className='mb-6 text-lg font-semibold text-dark dark:text-white'>
+                    Send a message
+                  </h5>
+                  <iframe
+                    src={formUrl}
+                    width='100%'
+                    height='500px'
+                    frameBorder='0'
+                    title='Contact form'
+                  />
                 </div>
-              </>
+              </div>
             )}
           </div>
         </div>
       </section>
-      {/* <!-- ====== Contact End ====== --> */}
     </>
   )
 }
