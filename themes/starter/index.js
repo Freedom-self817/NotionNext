@@ -89,9 +89,10 @@ const LayoutBase = props => {
 const LayoutIndex = props => {
   return (
     <>
-      {/* 英雄区 */}
       <Hero {...props} />
-      {/* 留言 / 联系 */}
+      <div className="container mx-auto px-4 py-16">
+        <NotionPage {...props} />
+      </div>
       <Contact />
     </>
   )
